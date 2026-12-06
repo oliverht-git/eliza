@@ -179,6 +179,8 @@ input:focus-visible {
     body {
         gap: 8px;
         padding: 12px;
+        padding-bottom: 60px;
+        padding-bottom: max(60px, calc(env(safe-area-inset-bottom, 0px) + 48px));
     }
 
     .navbar {
