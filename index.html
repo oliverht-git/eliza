@@ -7,33 +7,24 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<div class="navbar">
-    <h1>Froliza</h1>
-    <button type="button" id="language-switch" aria-label="Byt språk">English</button>
-</div>
-
 <body>
+    <header class="navbar">
+        <h1>Froliza</h1>
+        <button type="button" id="language-switch" aria-label="Byt språk">English</button>
+    </header>
 
     <button type="button" class="reset-chat">Starta om chatten</button>
-
-<section class="medelande">
+    <h2>Textruta</h2>
+    <main class="text-container">
+        <section class="text-box" aria-live="polite" aria-label="Chatthistorik">
+            <p>Här kommer din chatt att visas.</p>
+        </section>
+    </main>
     <form class="message-form">
-        <input type="text" id="chat-input" placeholder="Skriv ditt meddelande här...">
-        <button type="submit">skicka</button>
+        <input type="text" id="chat-input" placeholder="Skriv ditt meddelande här..." aria-label="Skriv ditt meddelande">
+        <button type="submit">Skicka</button>
     </form>
-</section>
-
-
-<h2>textruta</h2>
-<div class="text-container">
-    <section class="text-box">
-        <p>Här kommer din chat att stå.</p>
-    </section>
-</div>
-
-
-
+    <script src="language.js"></script>
+    <script src="script.js"></script>
 </body>
-<script src="language.js"></script>
-<script src="script.js"></script>
 </html>

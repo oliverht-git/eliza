@@ -364,10 +364,14 @@ function sendElizaNewMessage(newMessage){
 	clearSendTextbox();
 
 	if(!conversationOver){
+		var originalMessage = newMessage;
 		//Makes it lower case
 		newMessage = processInput(newMessage);
 		//Find the response based on the input. Check the analyze docs
-		var response = analyze(newMessage);
+		var response = analyze(newMessage, originalMessage);
+		if (currentLanguage === "sv") {
+			response = translateChatMessage(response);
+		}
 	}else{
 		var response = currentLanguage === "sv"
 			? "Vår konversation är över. Uppdatera sidan för att börja igen."
@@ -388,7 +392,7 @@ function sendElizaNewMessage(newMessage){
  * user's current input. It also takes in consideration the
  * past messages, and a responses user/client engagement.
  */
-function analyze(newMessage){
+function analyze(newMessage, originalMessage){
 	var found = false;
 	var response = '';
 
@@ -412,6 +416,11 @@ function analyze(newMessage){
 				var choices = emotionalResponses[emotions[emotionIndex][1]];
 				return choices[Math.floor(Math.random() * choices.length)];
 			}
+		}
+
+		var topicResponse = getSwedishTopicResponse(originalMessage || newMessage);
+		if (topicResponse) {
+			return topicResponse;
 		}
 	}
 
@@ -839,7 +848,7 @@ function displayChat() {
             ? "Froliza:"
             : (currentLanguage === "sv" ? "Du:" : "You:");
         paragraph.appendChild(sender);
-        paragraph.appendChild(document.createTextNode(" " + translateChatMessage(message.content)));
+        paragraph.appendChild(document.createTextNode(" " + message.content));
         messageRow.appendChild(paragraph);
         container.appendChild(messageRow);
     });
@@ -865,13 +874,45 @@ function translateChatMessage(message) {
         [/^Did you come to me because you are (.+)\?$/, "Kom du till mig eftersom du är $1?"],
         [/^Do you often feel (.+)\?$/, "Känner du ofta $1?"],
         [/^Do you enjoy feeling (.+)\?$/, "Tycker du om att känna $1?"],
-        [/^Have you ever fantasized (.+)\?$/, "Har du någonsin fantiserat om $1?"],
+        [/^Have you ever fantasized (.+) while you were awake\?$/, "Har du någonsin fantiserat om $1 när du varit vaken?"],
+        [/^Why do you say that (.+)\?$/, "Varför säger du så om $1?"],
+        [/^Why do you care whether I (.+)\?$/, "Varför bryr du dig om huruvida jag $1?"],
         [/^Why are you interested in whether I am (.+) or not\?$/, "Varför är du intresserad av om jag är $1 eller inte?"],
         [/^Would you prefer if I weren't (.+)\?$/, "Skulle du föredra om jag inte var $1?"],
+        [/^Perhaps I am (.+) in your fantasies\.$/, "Kanske är jag $1 i dina fantasier."],
+        [/^Do you sometimes think I am (.+)\?$/, "Händer det att du tror att jag är $1?"],
+        [/^Did you think they might not be (.+)\?$/, "Trodde du att de kanske inte var $1?"],
+        [/^Would you like it if they were not (.+)\?$/, "Skulle du vilja att de inte var $1?"],
+        [/^What if they were not (.+)\?$/, "Tänk om de inte var $1?"],
+        [/^Possibly they are (.+)\.$/, "Kanske är de $1."],
         [/^Why are you concerned over my (.+)\?$/, "Varför oroar du dig för min $1?"],
-        [/^What about your own (.+)\?$/, "Vad sägs om din egen $1?"],
-        [/^Why do you say that about me\?$/, "Varför säger du det om mig?"],
-        [/^Why do you care whether I (.+)\?$/, "Varför bryr du dig om huruvida jag $1?"]
+        [/^What about your own (.+)\?$/, "Hur är det med din egen $1?"],
+        [/^Are you worried about someone else's (.+)\?$/, "Oroar du dig för någon annans $1?"],
+        [/^Really, my (.+)\?$/, "Menar du min $1?"],
+        [/^What if you were (.+)\?$/, "Tänk om du var $1?"],
+        [/^Do you think you were (.+)\?$/, "Tror du att du var $1?"],
+        [/^Were you (.+)\?$/, "Var du $1?"],
+        [/^What would it mean if you were (.+)\?$/, "Vad skulle det betyda om du var $1?"],
+        [/^What does (.+) suggest to you\?$/, "Vad får $1 dig att tänka på?"],
+        [/^Would you like to believe I was (.+)\?$/, "Skulle du vilja tro att jag var $1?"],
+        [/^What suggests that I was (.+)\?$/, "Vad tyder på att jag var $1?"],
+        [/^Why do you need (.+)\?$/, "Varför behöver du $1?"],
+        [/^Would it really help you to get (.+)\?$/, "Skulle det verkligen hjälpa dig att få $1?"],
+        [/^Are you sure you need (.+)\?$/, "Är du säker på att du behöver $1?"],
+        [/^Perhaps eventually I will (.+)\.$/, "Kanske gör jag det så småningom."],
+        [/^Do you really think I don't (.+)\?$/, "Tror du verkligen att jag inte $1?"],
+        [/^Do you really want me to (.+)\?$/, "Vill du verkligen att jag ska $1?"],
+        [/^How do you know you can't \"(.+)\"\?$/, "Hur vet du att du inte kan $1?"],
+        [/^Perhaps you could (.+) if you tried\.$/, "Du kanske skulle kunna $1 om du försökte."],
+        [/^What would it take for you to (.+)\?$/, "Vad skulle krävas för att du skulle kunna $1?"],
+        [/^Do you think you should be able to (.+)\?$/, "Tycker du att du borde kunna $1?"],
+        [/^If you could (.+), what would you do\?$/, "Vad skulle du göra om du kunde $1?"],
+        [/^I don't know -- why can't you (.+)\?$/, "Jag vet inte. Varför kan du inte $1?"],
+        [/^What in the present situation reminds you of (.+)\?$/, "Vad i den nuvarande situationen påminner dig om $1?"],
+        [/^What is the connection between me and (.+)\?$/, "Vad finns det för samband mellan mig och $1?"],
+        [/^What do you know about (.+)\?$/, "Vad vet du om $1?"],
+        [/^Really, if (.+)\?$/, "Menar du verkligen att $1?"],
+        [/^Yes I do remember (.+)\.$/, "Ja, det minns jag."]
     ];
 
     for (var i = 0; i < wildcardPatterns.length; i++) {
@@ -881,12 +922,30 @@ function translateChatMessage(message) {
         }
     }
 
-    var fallback = window.ELIZA_I18N.sv.responses.NOTFOUND;
-    if (fallback.indexOf(message) !== -1 || /^What|^I |^Can |^That |^Please |^Why |^How |^Do |^Are |^Is /.test(message)) {
-        return fallback[0];
+    if (/^(What|I |Can |That |Please |Why |How |Do |Are |Is |We |Would |Perhaps|Could |Did |Have |It |Don't |Let's |Sorry|Goodbye|Maybe|Possibly)/.test(message)) {
+        var fallback = window.ELIZA_I18N.sv.responses.NOTFOUND;
+        return fallback[Math.floor(Math.random() * fallback.length)];
     }
 
     return message;
+}
+
+function getSwedishTopicResponse(message) {
+    var topics = window.ELIZA_I18N.topics;
+    var normalizedMessage = message.toLowerCase();
+
+    for (var i = 0; i < topics.length; i++) {
+        for (var j = 0; j < topics[i].keywords.length; j++) {
+            var keyword = topics[i].keywords[j].replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            var matcher = new RegExp("(^|[^a-zåäö])" + keyword + "($|[^a-zåäö])", "i");
+            if (matcher.test(normalizedMessage)) {
+                var choices = topics[i].responses;
+                return choices[Math.floor(Math.random() * choices.length)];
+            }
+        }
+    }
+
+    return null;
 }
 
 function setLanguage(language) {
