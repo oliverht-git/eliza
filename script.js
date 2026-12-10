@@ -931,8 +931,22 @@ function translateChatMessage(message) {
 }
 
 function getSwedishTopicResponse(message) {
+	var mathTopics = window.ELIZA_I18N.Math;
+	var mathResponses = window.ELIZA_I18N.Mathresponses;
+	var normalizedMessage = message.toLowerCase();
+
+	for (var mathTopic in mathTopics) {
+		for (var mathKeywordIndex = 0; mathKeywordIndex < mathTopics[mathTopic].length; mathKeywordIndex++) {
+			var mathKeyword = mathTopics[mathTopic][mathKeywordIndex].replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+			var mathMatcher = new RegExp("(^|[^a-zåäö])" + mathKeyword + "($|[^a-zåäö])", "i");
+			if (mathMatcher.test(normalizedMessage)) {
+				var mathChoices = mathResponses[mathTopic];
+				return mathChoices[Math.floor(Math.random() * mathChoices.length)];
+			}
+		}
+	}
+
     var topics = window.ELIZA_I18N.topics;
-    var normalizedMessage = message.toLowerCase();
 
     for (var i = 0; i < topics.length; i++) {
         for (var j = 0; j < topics[i].keywords.length; j++) {
