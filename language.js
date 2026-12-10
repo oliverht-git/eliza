@@ -427,63 +427,184 @@ window.ELIZA_I18N = {
     Mathresponses: {
         addition: [
             "Addition betyder att lägga ihop tal. Exempel: 27 + 15 = 27 + 10 + 5 = 42. Börja med entalen eller dela upp talen i tiotal och ental.",
-            "Vid addition räknar du ut en summa. Exempel: 8 + 6 = 14. Du kan tänka 8 + 2 + 4 för att först komma till 10."
+            "Vid addition räknar du ut en summa. Exempel: 8 + 6 = 14. Du kan tänka 8 + 2 + 4 för att först komma till 10.",
+            "Exempel med tiotalsövergång: 36 + 27 = 36 + 20 + 7 = 63.",
+            "Ett snabbt sätt att räkna 49 + 18 är att ta 50 + 18 - 1 = 67.",
+            "Noll ändrar inte ett tal vid addition: 14 + 0 = 14.",
+            "Du kan byta ordning på talen: 5 + 9 = 9 + 5 = 14.",
+            "Dela upp talen: 125 + 34 = 125 + 30 + 4 = 159.",
+            "Med decimaler kan du ställa talen under varandra med decimaltecknen på samma plats: 2,4 + 1,35 = 3,75.",
+            "Uppskatta först: 198 + 304 är ungefär 200 + 300 = 500. Exakt svar är 502.",
+            "Kontrollera en addition genom att byta ordning på termerna eller räkna baklänges med subtraktion."
         ],
         subtraction: [
             "Subtraktion betyder att ta bort eller hitta skillnaden. Exempel: 52 - 18 = 52 - 10 - 8 = 34. Kontrollera gärna genom att addera: 34 + 18 = 52.",
-            "Vid subtraktion räknar du ut skillnaden. Exempel: 15 - 7 = 8. Du kan också fråga dig vilket tal som ska adderas till 7 för att få 15."
+            "Vid subtraktion räknar du ut skillnaden. Exempel: 15 - 7 = 8. Du kan också fråga dig vilket tal som ska adderas till 7 för att få 15.",
+            "Räkna 72 - 29 genom att ta 72 - 30 + 1. Svaret blir 43.",
+            "Om du tar bort noll är talet oförändrat: 18 - 0 = 18.",
+            "Subtraktion är inte kommutativ: 9 - 4 = 5, men 4 - 9 = -5.",
+            "Vid uppställning kan du växla ett tiotal till tio ental när entalen inte räcker till.",
+            "Med decimaler ställer du decimaltecknen under varandra: 8,5 - 2,25 = 6,25.",
+            "Kontrollera svaret genom att addera skillnaden och talet du tog bort: 43 + 29 = 72.",
+            "Exempel: 100 - 37 = 63. Du kan räkna 100 - 40 + 3.",
+            "En temperatur går från 3 grader till -4 grader. Förändringen är 3 - (-4) = 7 grader nedåt."
         ],
         multiplication: [
             "Multiplikation är upprepad addition. Exempel: 4 * 3 betyder 4 + 4 + 4 = 12. Faktorerna är 4 och 3, och produkten är 12.",
-            "När du multiplicerar kan du dela upp ett tal: 7 * 12 = 7 * (10 + 2) = 70 + 14 = 84."
+            "När du multiplicerar kan du dela upp ett tal: 7 * 12 = 7 * (10 + 2) = 70 + 14 = 84.",
+            "Exempel: 6 * 8 = 48. Du kan tänka 6 * (4 + 4) = 24 + 24.",
+            "Att multiplicera med 10 flyttar siffrorna en plats åt vänster: 23 * 10 = 230.",
+            "Ett multiplicerat med ett tal ger samma tal: 1 * 17 = 17.",
+            "Noll gånger vilket tal som helst blir noll: 0 * 58 = 0.",
+            "Du kan byta ordning på faktorerna: 3 * 7 = 7 * 3 = 21.",
+            "Distributiva lagen: 12 * 5 = (10 + 2) * 5 = 50 + 10 = 60.",
+            "Med decimaler: 1,2 * 3 = 3,6. Räkna först 12 * 3 och flytta sedan decimaltecknet.",
+            "Uppskatta produkten: 19 * 6 är ungefär 20 * 6 = 120. Det exakta svaret är 114."
         ],
         division: [
             "Division delar upp i lika stora delar. Exempel: 24 / 6 = 4 eftersom 6 * 4 = 24. Kontrollera division genom att multiplicera svaret med divisorn.",
-            "Vid division frågar du hur många gånger ett tal ryms i ett annat. Exempel: 20 / 4 = 5. Talet som delas kallas täljare och talet du delar med nämnare."
+            "Vid division frågar du hur många gånger ett tal ryms i ett annat. Exempel: 20 / 4 = 5. Talet som delas kallas täljare och talet du delar med nämnare.",
+            "Exempel: 45 / 5 = 9 eftersom 5 * 9 = 45.",
+            "Ett tal delat med ett blir samma tal: 32 / 1 = 32.",
+            "Du kan inte dela med noll. Division med noll saknar ett definierat svar.",
+            "Om divisionen inte går jämnt kan svaret bli ett decimaltal: 7 / 2 = 3,5.",
+            "Ett bråk är också en division: 3/4 = 3 / 4 = 0,75.",
+            "Kontrollera 56 / 8 = 7 genom att räkna 7 * 8 = 56.",
+            "Dela båda talen med samma faktor: 48 / 12 = 4, eftersom 48 och 12 kan delas med 12.",
+            "Vid lång division tar du en siffra i taget, delar, multiplicerar tillbaka och subtraherar resten."
         ],
         fractions: [
             "Ett bråk visar delar av en helhet. I 3/4 är 3 täljaren och 4 nämnaren. Vid addition av bråk behöver nämnarna vara lika: 1/4 + 2/4 = 3/4.",
-            "För att addera 1/2 och 1/3 gör du först nämnarna lika: 1/2 = 3/6 och 1/3 = 2/6. Alltså är summan 5/6."
+            "För att addera 1/2 och 1/3 gör du först nämnarna lika: 1/2 = 3/6 och 1/3 = 2/6. Alltså är summan 5/6.",
+            "Bråket 2/4 kan förkortas genom att dela täljare och nämnare med 2: 2/4 = 1/2.",
+            "Vid subtraktion av bråk behöver nämnarna vara lika: 5/6 - 1/6 = 4/6 = 2/3.",
+            "Vid multiplikation multiplicerar du täljare med täljare och nämnare med nämnare: 2/3 * 3/5 = 6/15 = 2/5.",
+            "När du dividerar med ett bråk multiplicerar du med det omvända bråket: 1/2 / 1/4 = 1/2 * 4/1 = 2.",
+            "Två bråk kan se olika ut men vara lika stora: 1/2 = 2/4 = 3/6.",
+            "För att jämföra 2/3 och 3/5 kan du korsmultiplicera: 2 * 5 = 10 och 3 * 3 = 9. Därför är 2/3 större.",
+            "Blandad form 1 1/2 betyder 1 + 1/2, alltså 3/2 som ett bråk.",
+            "För att göra om 3/8 till decimal delar du 3 med 8. Svaret är 0,375."
         ],
         percentages: [
             "Procent betyder hundradelar. 25 % = 25/100 = 0,25. För att hitta 20 % av 150 räknar du 0,20 * 150 = 30.",
-            "För att räkna ut hur många procent 15 är av 60 delar du 15 med 60 och multiplicerar med 100: (15 / 60) * 100 = 25 %."
+            "För att räkna ut hur många procent 15 är av 60 delar du 15 med 60 och multiplicerar med 100: (15 / 60) * 100 = 25 %.",
+            "10 % av ett tal får du genom att dela talet med 10. Därför är 10 % av 250 lika med 25.",
+            "50 % betyder hälften. 50 % av 86 är 86 / 2 = 43.",
+            "25 % är en fjärdedel. 25 % av 80 är 80 / 4 = 20.",
+            "För att öka 200 kr med 15 % räknar du 200 * 1,15 = 230 kr.",
+            "För att minska 200 kr med 15 % räknar du 200 * 0,85 = 170 kr.",
+            "Om priset går från 80 kr till 100 kr är ökningen 20 kr. Den procentuella ökningen är 20/80 * 100 = 25 %.",
+            "För att omvandla procent till decimal delar du med 100: 7 % = 0,07.",
+            "För att omvandla decimal till procent multiplicerar du med 100: 0,42 = 42 %."
         ],
         powers: [
             "En potens är upprepad multiplikation: 2^4 = 2 * 2 * 2 * 2 = 16. Basen är 2 och exponenten 4. En kvadrat betyder exponenten 2.",
-            "När du multiplicerar potenser med samma bas adderar du exponenterna: 3^2 * 3^4 = 3^6."
+            "När du multiplicerar potenser med samma bas adderar du exponenterna: 3^2 * 3^4 = 3^6.",
+            "Exempel: 3^3 = 3 * 3 * 3 = 27. Exponenten visar hur många treor som multipliceras.",
+            "En potens med exponenten 1 är lika med basen: 9^1 = 9.",
+            "För alla tal a som inte är noll gäller a^0 = 1. Exempel: 5^0 = 1.",
+            "Vid division av potenser med samma bas subtraherar du exponenterna: 2^5 / 2^2 = 2^3 = 8.",
+            "En potens upphöjd till en ny potens får multiplicerade exponenter: (x^2)^3 = x^6.",
+            "En negativ exponent betyder omvänt tal: 2^-3 = 1/2^3 = 1/8.",
+            "En kvadrat är ett tal multiplicerat med sig självt: 8^2 = 8 * 8 = 64.",
+            "En kub har exponenten 3: 4^3 = 4 * 4 * 4 = 64."
         ],
         roots: [
             "Kvadratroten ur ett tal är det positiva tal som multiplicerat med sig självt ger talet. √25 = 5 eftersom 5 * 5 = 25. Därför är √49 = 7.",
-            "För att förenkla √72 kan du dela upp talet i en kvadrat och resten: √72 = √(36 * 2) = 6√2."
+            "För att förenkla √72 kan du dela upp talet i en kvadrat och resten: √72 = √(36 * 2) = 6√2.",
+            "√0 = 0 eftersom 0 * 0 = 0.",
+            "√81 = 9 eftersom 9^2 = 81.",
+            "För att förenkla √50 skriver du √(25 * 2) = 5√2.",
+            "√10 ligger mellan 3 och 4 eftersom 3^2 = 9 och 4^2 = 16.",
+            "Kvadratroten och kvadrering tar ut varandra för positiva tal: √(7^2) = 7.",
+            "Kubikroten ur 27 är 3 eftersom 3 * 3 * 3 = 27.",
+            "Om x^2 = 36 finns två lösningar: x = 6 och x = -6. Men √36 betyder den positiva roten 6.",
+            "En kvadratrot ur ett negativt tal är inte ett reellt tal. Exempelvis finns inget reellt tal vars kvadrat är -4."
         ],
         equations: [
             "Lös en ekvation genom att göra samma sak på båda sidor. Exempel: 3x + 5 = 20. Subtrahera 5: 3x = 15. Dela med 3: x = 5. Kontroll: 3 * 5 + 5 = 20.",
-            "Målet är att få variabeln ensam. Exempel: x/4 = 6. Multiplicera båda sidor med 4, så blir x = 24."
+            "Målet är att få variabeln ensam. Exempel: x/4 = 6. Multiplicera båda sidor med 4, så blir x = 24.",
+            "Om 2x = 18 delar du båda sidor med 2. Då är x = 9.",
+            "Lös x + 7 = 12 genom att subtrahera 7 från båda sidor. Då blir x = 5.",
+            "I 5x - 2 = 13 adderar du först 2: 5x = 15. Dela sedan med 5: x = 3.",
+            "Kontrollera alltid genom att sätta in svaret. Om x = 3 i 5x - 2 = 13 får du 15 - 2 = 13.",
+            "Om variabeln finns på båda sidor: 4x + 2 = 2x + 10. Subtrahera 2x och 2, så får du x = 4.",
+            "Använd distributiva lagen först: 2(x + 3) = 14 blir 2x + 6 = 14, alltså x = 4.",
+            "En ekvation behåller balansen när du gör samma räkneoperation på vänster och höger sida.",
+            "Ekvationen 3x = 2 har lösningen x = 2/3. Du kan lämna svaret som bråk eller skriva ungefär 0,67."
         ],
         pqFormula: [
             "För andragradsekvationen x^2 + px + q = 0 är pq-formeln x = -p/2 ± √((p/2)^2 - q). Exempel: x^2 + 6x + 5 = 0 ger p = 6 och q = 5, alltså x = -3 ± √4. Rötterna är x = -1 och x = -5.",
-            "I pq-formeln måste ekvationen först stå på formen x^2 + px + q = 0. För x^2 - 4x - 5 = 0 är p = -4 och q = -5. Då blir x = 2 ± √9, alltså x = 5 eller x = -1."
+            "I pq-formeln måste ekvationen först stå på formen x^2 + px + q = 0. För x^2 - 4x - 5 = 0 är p = -4 och q = -5. Då blir x = 2 ± √9, alltså x = 5 eller x = -1.",
+            "Börja med att kontrollera att koefficienten framför x^2 är 1. Om den inte är det delar du hela ekvationen med den koefficienten.",
+            "För x^2 - 6x + 8 = 0 är p = -6 och q = 8. Formeln ger x = 3 ± √1, alltså x = 2 eller x = 4.",
+            "För x^2 + 2x + 1 = 0 får du x = -1 ± √0. Det finns en dubbelrot: x = -1.",
+            "Uttrycket under rottecknet avgör antalet reella lösningar. Är det positivt finns två, noll ger en dubbelrot och negativt ger inga reella rötter.",
+            "Var noga med tecknen när du läser av p och q. I x^2 - 5x + 6 = 0 är p = -5 och q = 6.",
+            "För x^2 - 5x + 6 = 0 ger pq-formeln x = 2,5 ± √0,25. Rötterna blir 2 och 3.",
+            "När du fått rötterna kan du kontrollera dem genom att sätta in dem i ursprungsekvationen.",
+            "Kom ihåg tecknet ±: formeln ger ett värde med plus och ett med minus framför roten."
         ],
         derivatives: [
             "En derivata beskriver hur snabbt en funktion förändras, alltså lutningen i en punkt. Potensregeln säger att derivatan av x^n är n*x^(n-1). Exempel: om f(x) = x^3 blir f'(x) = 3x^2.",
-            "Derivera term för term. Exempel: f(x) = 2x^3 + 4x - 7 ger f'(x) = 6x^2 + 4. Konstanten -7 får derivatan 0."
+            "Derivera term för term. Exempel: f(x) = 2x^3 + 4x - 7 ger f'(x) = 6x^2 + 4. Konstanten -7 får derivatan 0.",
+            "Derivatan av x^2 är 2x enligt potensregeln. Derivatan av x^5 är 5x^4.",
+            "Derivatan av en konstant är noll. Om f(x) = 12 är f'(x) = 0.",
+            "Derivatan av 7x är 7. Exempelvis blir derivatan av 3x + 2 lika med 3.",
+            "Derivatan i en punkt är lutningen på funktionens tangent där. En positiv derivata betyder att funktionen växer just där.",
+            "Produktregeln säger (uv)' = u'v + uv'. För f(x) = x * x^2 blir derivatan 1*x^2 + x*2x = 3x^2.",
+            "Kedjeregeln används för en funktion inuti en annan. Derivatan av (x + 1)^2 är 2(x + 1).",
+            "Derivatan av e^x är e^x. Funktionen förändras med samma värde som den själv har.",
+            "Derivatan av sin(x) är cos(x), när vinkeln mäts i radianer."
         ],
         integrals: [
             "En primitiv funktion F till f uppfyller F'(x) = f(x). Potensregeln baklänges ger en primitiv funktion till x^n: x^(n+1)/(n+1), när n inte är -1. Exempel: en primitiv funktion till 3x^2 är x^3 + C.",
-            "Att integrera är att hitta en primitiv funktion. Exempel: ∫(2x + 3) dx = x^2 + 3x + C. Konstanten C behövs eftersom derivatan av en konstant är 0."
+            "Att integrera är att hitta en primitiv funktion. Exempel: ∫(2x + 3) dx = x^2 + 3x + C. Konstanten C behövs eftersom derivatan av en konstant är 0.",
+            "En primitiv funktion till 4x^3 är x^4 + C, eftersom derivatan av x^4 är 4x^3.",
+            "En primitiv funktion till 5 är 5x + C. Kontrollera genom att derivera svaret.",
+            "En primitiv funktion till x är x^2/2 + C, eftersom derivatan av x^2/2 är x.",
+            "För 1/x är en primitiv funktion ln|x| + C, där x inte är noll.",
+            "Integralen av en summa kan räknas term för term: ∫(x^2 + 2x) dx = x^3/3 + x^2 + C.",
+            "Vid en bestämd integral ∫ från a till b av f(x) dx räknar du F(b) - F(a), där F är en primitiv funktion.",
+            "Exempel: ∫ från 0 till 2 av 2x dx = [x^2] från 0 till 2 = 4.",
+            "Glöm inte + C vid obestämda integraler. Alla primitiva funktioner skiljer sig åt med en konstant."
         ],
         geometry: [
             "Geometri handlar bland annat om area, omkrets och volym. Rektangelns area är längd * bredd. En cirkels area är πr^2 och omkretsen är 2πr.",
-            "Triangelns area är bas * höjd / 2. Exempel: bas 8 cm och höjd 5 cm ger arean 8 * 5 / 2 = 20 cm^2."
+            "Triangelns area är bas * höjd / 2. Exempel: bas 8 cm och höjd 5 cm ger arean 8 * 5 / 2 = 20 cm^2.",
+            "En rektangel med längd 7 cm och bredd 4 cm har arean 7 * 4 = 28 cm^2.",
+            "Omkretsen är sträckan runt en figur. En kvadrat med sidan 5 cm har omkretsen 4 * 5 = 20 cm.",
+            "En cirkel med radien 3 cm har arean π * 3^2 = 9π cm^2, ungefär 28,3 cm^2.",
+            "En cirkels omkrets är 2πr. Om diametern är 10 cm blir omkretsen π * 10, ungefär 31,4 cm.",
+            "Volymen av ett rätblock är längd * bredd * höjd. Måtten 2, 3 och 4 cm ger volymen 24 cm^3.",
+            "Volymen av en cylinder är πr^2h. Radie 2 cm och höjd 5 cm ger volymen 20π cm^3.",
+            "Parallellogrammens area är bas * höjd. Med bas 9 cm och höjd 4 cm blir arean 36 cm^2.",
+            "Håll koll på enheterna: area skrivs i kvadratenheter, till exempel cm^2, och volym i kubikenheter, till exempel cm^3."
         ],
         pythagorean: [
             "Pythagoras sats gäller i rätvinkliga trianglar: a^2 + b^2 = c^2, där c är hypotenusan. Om kateterna är 3 och 4 blir c = √(3^2 + 4^2) = 5.",
-            "För att hitta en katet använder du a = √(c^2 - b^2). Om hypotenusan är 13 och den andra kateten är 5 blir a = √(169 - 25) = 12."
+            "För att hitta en katet använder du a = √(c^2 - b^2). Om hypotenusan är 13 och den andra kateten är 5 blir a = √(169 - 25) = 12.",
+            "Hypotenusan är alltid sidan mittemot den räta vinkeln och är triangelns längsta sida.",
+            "En triangel med kateterna 5 och 12 har hypotenusan √(25 + 144) = 13.",
+            "Om kateterna är 6 och 8 blir hypotenusan √(36 + 64) = 10.",
+            "Om hypotenusan är 10 och en katet är 8 blir den andra kateten √(100 - 64) = 6.",
+            "Satsen gäller bara för rätvinkliga trianglar. Kontrollera först att en vinkel är 90 grader.",
+            "Om sidorna är 7, 24 och 25 gäller 7^2 + 24^2 = 25^2, så triangeln är rätvinklig.",
+            "Använd samma enhet på alla sidor innan du kvadrerar dem.",
+            "Om c är hypotenusan använder du c = √(a^2 + b^2). För en annan sida flyttar du över genom att subtrahera kvadraten."
         ],
         probability: [
             "Sannolikhet = antal gynnsamma utfall / antal möjliga utfall. Vid ett kast med en vanlig tärning är sannolikheten att få en sexa 1/6, ungefär 16,7 %.",
-            "Medelvärdet får du genom att addera alla värden och dela med antalet värden. Medianen är det mittersta värdet när talen sorterats."
+            "Medelvärdet får du genom att addera alla värden och dela med antalet värden. Medianen är det mittersta värdet när talen sorterats.",
+            "Sannolikheten ligger alltid mellan 0 och 1, eller mellan 0 % och 100 %.",
+            "Komplementhändelsen är att något inte händer. Om chansen för regn är 30 % är chansen att det inte regnar 70 %.",
+            "För två oberoende händelser multiplicerar du sannolikheterna. Två sexor i rad med en tärning har sannolikheten 1/6 * 1/6 = 1/36.",
+            "Om två händelser inte kan ske samtidigt adderar du deras sannolikheter för att få chansen att någon av dem sker.",
+            "Vid två myntkast finns fyra lika sannolika utfall: krona-krona, krona-klave, klave-krona och klave-klave.",
+            "Medianen är det mittersta värdet i en sorterad lista. För 2, 4, 9 är medianen 4.",
+            "Typvärdet är det värde som förekommer flest gånger. I listan 2, 3, 3, 5 är typvärdet 3.",
+            "Variationsbredden är största värdet minus minsta värdet. För 4, 7, 10 blir den 10 - 4 = 6.",
+            "Om du drar ett ess ur en vanlig kortlek är sannolikheten 4/52 = 1/13, eftersom det finns fyra ess av 52 kort."
         ]
     },
 

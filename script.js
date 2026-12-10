@@ -930,7 +930,102 @@ function translateChatMessage(message) {
     return message;
 }
 
+function getSwedishCalculationResponse(message) {
+	var expression = message.toLowerCase().trim();
+	expression = expression.replace(/^(?:(?:vad är|vad blir|hur mycket är|räkna ut|beräkna|lös)\s*)/, "");
+	expression = expression
+		.replace(/(?:kvadrat)?roten ur/g, "√")
+		.replace(/upphöjt(?: med)? till/g, "^")
+		.replace(/multiplicerat med|gånger|ggr/g, "*")
+		.replace(/delat med|dividerat med/g, "/")
+		.replace(/plus/g, "+")
+		.replace(/minus/g, "-")
+		.replace(/[×]/g, "*")
+		.replace(/[÷]/g, "/")
+		.replace(/[−]/g, "-")
+		.replace(/(\d|\))\s*x\s*(?=\d|\()/g, "$1*")
+		.replace(/(\d),(\d)/g, "$1.$2")
+		.replace(/[?!]+$/, "")
+		.trim();
+
+	if (!expression || /[^\d.+\-*/^()√\s]/.test(expression)) {
+		return null;
+	}
+
+	var tokens = expression.match(/(?:\d+(?:\.\d*)?|\.\d+)|[()+\-*/^√]/g);
+	if (!tokens || tokens.join("").replace(/\s/g, "") !== expression.replace(/\s/g, "")) {
+		return null;
+	}
+
+	var position = 0;
+	function parsePrimary() {
+		var token = tokens[position++];
+		if (token === "(") {
+			var value = parseAdditive();
+			if (tokens[position++] !== ")") throw new Error("parenthesis");
+			return value;
+		}
+		if (token === "√") {
+			var radicand = parsePrimary();
+			if (radicand < 0) throw new Error("root");
+			return Math.sqrt(radicand);
+		}
+		if (/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(token || "")) return Number(token);
+		throw new Error("number");
+	}
+	function parsePower() {
+		var value = parsePrimary();
+		if (tokens[position] === "^") {
+			position++;
+			value = Math.pow(value, parseUnary());
+		}
+		return value;
+	}
+	function parseUnary() {
+		if (tokens[position] === "+") {
+			position++;
+			return parseUnary();
+		}
+		if (tokens[position] === "-") {
+			position++;
+			return -parseUnary();
+		}
+		return parsePower();
+	}
+	function parseMultiplicative() {
+		var value = parseUnary();
+		while (tokens[position] === "*" || tokens[position] === "/") {
+			var operator = tokens[position++];
+			var right = parseUnary();
+			if (operator === "/" && right === 0) throw new Error("division by zero");
+			value = operator === "*" ? value * right : value / right;
+		}
+		return value;
+	}
+	function parseAdditive() {
+		var value = parseMultiplicative();
+		while (tokens[position] === "+" || tokens[position] === "-") {
+			var operator = tokens[position++];
+			var right = parseMultiplicative();
+			value = operator === "+" ? value + right : value - right;
+		}
+		return value;
+	}
+
+	try {
+		var result = parseAdditive();
+		if (position !== tokens.length || !Number.isFinite(result)) return null;
+		var roundedResult = Number(result.toPrecision(12));
+		return "Svaret är " + roundedResult.toString().replace(".", ",") + ".";
+	} catch (error) {
+		return null;
+	}
+}
+
 function getSwedishTopicResponse(message) {
+	var calculationResponse = getSwedishCalculationResponse(message);
+	if (calculationResponse) return calculationResponse;
+
 	var mathTopics = window.ELIZA_I18N.Math;
 	var mathResponses = window.ELIZA_I18N.Mathresponses;
 	var normalizedMessage = message.toLowerCase();
